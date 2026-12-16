@@ -75,7 +75,7 @@ uv run python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s
 ### Example
 For example, to pretrain Di-COT on the harth dataset with a seed of 1 and evaluate on supervised classification, run:
 ```bash
-uv run python pretrain.py Di-COT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
+uv run python pretrain.py Di_COT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
 ```
 Check the scripts/ directory for complete list of training scripts for all tasks in the paper as well as the different seeds used for reproducibility.
 

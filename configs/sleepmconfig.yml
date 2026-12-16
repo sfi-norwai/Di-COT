@@ -72,7 +72,7 @@ ALGORITHM_ARGS:
   n_split: [10]
   feature_dim: [1]
   out_features: [256]
-  temperature: [0.1]
+  temperature: [0.07]
   mask_fraction: [0.3]
   margin_thresh: [0.4]
   mse_lambda: [0.4]
