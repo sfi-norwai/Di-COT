@@ -1,2 +1,2 @@
-python evaluate_uea.py
-python evaluate_uea_ML.py
+uv run python evaluate_uea.py
+uv run python evaluate_uea_ML.py

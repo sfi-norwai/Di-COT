@@ -50,7 +50,7 @@ datasets = [
 ]
 
 
-baselines = ['TNC','TS_TCC','CoST','Soft','TF_C','TS2Vec','CaTT','SimMTM','InfoTS', 'Di_COT']
+baselines = ['Di_COT']
 
 SUB_TASK = 'linear_probing'
 # SUB_TASK = 'finetuning'

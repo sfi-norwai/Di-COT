@@ -43,12 +43,25 @@ Make sure to place the dataset in the appropriate directory (e.g., `datasets/har
 
 ## Usage
 
+Create and activate a virtual environment:
+
+```bash
+uv venv .venv
+source .venv/bin/activate
+```
+
+```bash
+Install all required dependencies from requirements.txt:
+
+uv pip install -r requirements.txt
+```
+
 ### Unsupervised pretraining of Di-COT
 
 To pretrain the Di-COT model for classification, use the following command:
 
 ```bash
-python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --evaluate < >
+uv run python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --evaluate < >
 
 ```
 - `method` specifies the self-supervised method to train.
@@ -60,7 +73,7 @@ python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --
 ### Example
 For example, to pretrain Di-COT on the harth dataset with a seed of 1 and evaluate on supervised classification, run:
 ```bash
-python pretrain.py Di-COT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
+uv run python pretrain.py Di-COT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
 ```
 Check the scripts/ directory for complete list of training scripts for all tasks in the paper as well as the different seeds used for reproducibility.
 
@@ -68,7 +81,7 @@ Check the scripts/ directory for complete list of training scripts for all tasks
 To compare Di-COT against competitive method, you can use similar commands to pretrain the baselines. For example, to pretrain the TNC baseline on Skoda:
 
 ```bash
-python pretrain.py TNC Skoda -p configs/Skodaconfig.yml -s 1 --evaluate supervised
+uv run python pretrain.py TNC Skoda -p configs/Skodaconfig.yml -s 1 --evaluate supervised
 ```
 
 ## Visualizations

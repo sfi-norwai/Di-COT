@@ -165,7 +165,7 @@ class TF_C:
 
                 train_running_loss += loss.item()
 
-            scheduler.step()
+                scheduler.step()
             if interrupted:
                 break
             train_running_loss /= n_epoch_iters
