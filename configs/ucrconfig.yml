@@ -73,7 +73,7 @@ ALGORITHM_ARGS:
   n_split: [10]
   feature_dim: [None]
   out_features: [256]
-  temperature: [1.0]
+  temperature: [0.07]
   mask_fraction: [0.3]
   margin_thresh: [0.4]
   mse_lambda: [1]
@@ -87,7 +87,7 @@ ALGORITHM_ARGS:
   loss: [HATCL_LOSS]
   mloss: [LS_MARGIN_LOSS]
   optimizer: [AdamW]
-  weight_decay: [3e-4]
+  weight_decay: [3e-5]
 #   output_activation: [softmax]
 #   metrics: [[F1Score,Accuracy,Precision,Recall]]  # Which metrics to log
   lr: [3e-4]

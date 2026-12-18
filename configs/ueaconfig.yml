@@ -87,7 +87,7 @@ ALGORITHM_ARGS:
   loss: [HATCL_LOSS]
   mloss: [LS_MARGIN_LOSS]
   optimizer: [AdamW]
-  weight_decay: [3e-4]
+  weight_decay: [3e-5]
 #   output_activation: [softmax]
 #   metrics: [[F1Score,Accuracy,Precision,Recall]]  # Which metrics to log
   lr: [3e-4]

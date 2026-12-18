@@ -14,8 +14,8 @@ from sklearn.preprocessing import label_binarize
 from src.loader.dataloader import UCRDataset
 import random
 import time
-
-
+from torch.utils.data import Dataset
+from scipy.signal import resample
 
 
 
@@ -33,6 +33,29 @@ os.makedirs(eval_dir, exist_ok=True)
 
 
 
+def preprocess_long_sequence(dataset, target_length=2500):
+
+    class PreprocessedDataset:
+        def __init__(self, dataset):
+            self.dataset = dataset
+
+        def __len__(self):
+            return len(self.dataset)
+
+        def __getitem__(self, idx):
+            x, y = self.dataset[idx]
+
+            if x.shape[0] > target_length:
+                x = resample(x, target_length, axis=0)
+
+            return x.astype(np.float32), y
+
+    x, _ = dataset[0]
+
+    if x.shape[0] <= target_length:
+        return dataset
+
+    return PreprocessedDataset(dataset)
 
 def set_seed(seed):
     # Python random
@@ -98,6 +121,15 @@ for dataset in tqdm(datasets, desc="Datasets"):
     train_data_size = args['sequence_sample']*len(train_ds)
     
     args['iterations'] = 200 if train_data_size <= 100000 else 600  # default param for n_iters
+
+    # Preprocess only datasets with sequence length > 2500
+    print(args['sequence_sample'])
+    if args['sequence_sample'] > 2500:
+
+        train_ds = preprocess_long_sequence(train_ds, target_length=500)
+        valid_ds = preprocess_long_sequence(valid_ds, target_length=500)
+
+        args['sequence_sample'] = 500
 
     results = []  # store results for this dataset only
     for method in baselines:
